@@ -1,0 +1,410 @@
+/* login.css - Estilos del sistema de login */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #0f2027 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.login-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    width: 100%;
+    max-width: 420px;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER MEJORADO - PALETA FRÍA */
+.login-header {
+    background: linear-gradient(135deg, #0f4c75 0%, #3282b8 50%, #0f3460 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.05) 2px,
+        rgba(255,255,255,0.05) 4px
+    );
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.login-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.login-header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* FORMULARIO MEJORADO - COLORES FRÍOS */
+.login-form {
+    padding: 40px 30px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    padding-right: 50px; /* Espacio para el botón de mostrar */
+    color: #1e293b;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3282b8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(50, 130, 184, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-group input:focus + label {
+    color: #3282b8;
+}
+
+/* BOTÓN MOSTRAR/OCULTAR CONTRASEÑA - COLORES FRÍOS */
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    background: rgba(50, 130, 184, 0.1);
+    color: #3282b8;
+}
+
+.password-toggle:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* BOTÓN LOGIN MEJORADO - PALETA FRÍA */
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #0f4c75 0%, #3282b8 50%, #0369a1 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(15, 76, 117, 0.3);
+}
+
+.btn-login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-login:hover::before {
+    left: 100%;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(15, 76, 117, 0.4);
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #0ea5e9 100%);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ALERTAS MEJORADAS - PALETA FRÍA */
+.error {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* INFO DE USUARIOS MEJORADA - PALETA FRÍA PROFESIONAL */
+.users-info {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border-left: 5px solid #3282b8;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.users-info h4 {
+    color: #0f4c75;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.5);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.user-item:last-child {
+    border-bottom: none;
+}
+
+.user-item:hover {
+    background: rgba(50, 130, 184, 0.05);
+    border-radius: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.user-item strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.user-item small {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.role-admin { 
+    color: #d32f2f; 
+    font-weight: bold;
+    background: rgba(211, 47, 47, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.role-supervisor { 
+    color: #f57c00; 
+    font-weight: bold;
+    background: rgba(245, 124, 0, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.role-trabajador { 
+    color: #388e3c; 
+    font-weight: bold;
+    background: rgba(56, 142, 60, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+/* FOOTER MEJORADO */
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+    font-size: 0.9rem;
+    background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 1px solid #dee2e6;
+}
+
+.footer strong {
+    color: #333;
+}
+
+/* RESPONSIVE MEJORADO */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .login-container {
+        max-width: 100%;
+        border-radius: 15px;
+    }
+    
+    .login-header {
+        padding: 30px 20px;
+    }
+    
+    .login-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .login-form {
+        padding: 30px 20px;
+    }
+    
+    .form-group input {
+        padding: 14px 18px;
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+    
+    .btn-login {
+        padding: 15px;
+        font-size: 1rem;
+    }
+    
+    .users-info {
+        padding: 20px;
+    }
+    
+    .user-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .footer {
+        padding: 20px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .login-header h1 {
+        font-size: 1.6rem;
+    }
+    
+    .form-group input {
+        padding: 12px 15px;
+    }
+    
+    .password-toggle {
+        right: 12px;
+        font-size: 1.1rem;
+    }
+}
+
+/* MODO OSCURO (OPCIONAL) */
+@media (prefers-color-scheme: dark) {
+    .login-container {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .login-form {
+        background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+    }
+    
+    .form-group input {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .form-group input:focus {
+        background: #2d3748;
+        border-color: #667eea;
+    }
+    
+    .form-group label {
+        color: #e2e8f0;
+    }
+}

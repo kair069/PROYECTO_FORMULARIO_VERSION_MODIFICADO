@@ -1,0 +1,32 @@
+# Tu configuración actual
+DirectoryIndex login.php index.php
+RewriteEngine On
+
+# REGLAS DE SEGURIDAD BÁSICAS (SIN ROMPER EL SISTEMA)
+
+# Proteger archivo de datos
+<Files "datos.csv">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Proteger logs del sistema
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Proteger archivos de prueba
+<Files "test_*.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Evitar listado de directorios
+Options -Indexes
+
+
+
+# Limitar tamaño de subida
+php_value upload_max_filesize 25M
+php_value post_max_size 30M
